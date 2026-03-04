@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Resurrection Theology Manual (Heidelberg)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 id="appTitle">Resurrection Theology Manual (Heidelberg)</h1>
+      <div class="sub" id="appSubtitle">Hybrid: PDF + Daily Notes</div>
+      <div class="controls" style="margin-top:10px;">
+        <select id="weekSelect" aria-label="Select week"></select>
+        <select id="daySelect" aria-label="Select day"></select>
+        <input id="search" type="search" placeholder="Search scripture / catechism / week / day…" />
+        <button class="primary" id="todayBtn" title="Jump to next unfinished day">Next unfinished</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card" aria-label="Reading">
+        <div class="tabs">
+          <div class="tab active" data-tab="pdf">PDF</div>
+          <div class="tab" data-tab="info">Day info</div>
+        </div>
+
+        <div class="panel active" id="panel-pdf">
+          <iframe class="viewer" id="pdfFrame" title="PDF viewer"></iframe>
+          <div class="body small">
+            Tip: add this to your home screen for the app-like feel. Notes save on this device (localStorage).
+          </div>
+        </div>
+
+        <div class="panel" id="panel-info">
+          <h2>Selected day</h2>
+          <div class="body">
+            <div class="meta">
+              <div class="pill" id="metaWeek"></div>
+              <div class="pill" id="metaDay"></div>
+              <div class="pill" id="metaScripture"></div>
+              <div class="pill" id="metaCatechism"></div>
+            </div>
+            <div id="reflectionBlock"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Notes">
+        <h2>Notes & journaling</h2>
+        <div class="body">
+          <div class="row">
+            <button id="markDoneBtn" class="primary">Mark done</button>
+            <button id="clearDoneBtn" title="Unmark done for this day">Unmark</button>
+            <div class="grow"></div>
+            <button id="exportBtn" title="Download your notes as JSON">Export</button>
+            <button id="importBtn" title="Import previously exported JSON">Import</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none"/>
+          </div>
+
+          <label for="notes">Freeform notes</label>
+          <textarea id="notes" placeholder="Write your notes here…"></textarea>
+
+          <label for="prayer">Prayer / application</label>
+          <textarea id="prayer" placeholder="What will you pray? What will you do?"></textarea>
+
+          <hr />
+
+          <div class="small">
+            Privacy: everything stays on your phone/browser unless you export it.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
